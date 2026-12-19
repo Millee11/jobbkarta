@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobbkartan</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Jobbkartan</h1>
+  <form id="filters">
+    <input id="q" type="search" placeholder="Sök yrke, arbetsgivare, nyckelord …" autocomplete="off">
+    <select id="field"><option value="">Alla yrkesområden</option></select>
+    <button type="submit" id="scanBtn">Skanna</button>
+  </form>
+</header>
+<div id="progress"><div id="bar"></div></div>
+<main>
+  <div id="map"></div>
+  <aside id="side">
+    <section id="overview">
+      <div class="stat"><span id="totalCount">–</span><small>annonser i hela landet</small></div>
+      <div id="status" class="muted">Hämtar data från Arbetsförmedlingen …</div>
+      <h2>Flest jobb per kommun</h2>
+      <ol id="toplist"></ol>
+    </section>
+    <section id="detail" hidden>
+      <button id="backBtn" class="link">← Hela landet</button>
+      <h2 id="kName"></h2>
+      <div class="muted" id="kMeta"></div>
+      <h3>Per ort</h3>
+      <ul id="cities" class="chips"></ul>
+      <h3>Annonser</h3>
+      <ul id="ads"></ul>
+      <button id="moreBtn" hidden>Ladda fler annonser</button>
+    </section>
+  </aside>
+</main>
+<div id="legend"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
